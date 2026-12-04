@@ -1,5 +1,9 @@
 # Data Retention Auditor
 
+[![CI](https://github.com/JSP-IT/data-retention-auditor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JSP-IT/data-retention-auditor/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/JSP-IT/data-retention-auditor)](https://github.com/JSP-IT/data-retention-auditor/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 `retention-auditor` is a read-only command-line tool. It evaluates an **explicitly supplied inventory** of files or records against **your own retention policy**, at an **explicit evaluation date**, and writes deterministic Markdown and versioned JSON reports.
 
 Every record is classified as:
