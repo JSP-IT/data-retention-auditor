@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "R-0001",
+      "path": "finance/2019/invoice-0001.pdf",
+      "category": "invoice",
+      "created": "2019-03-01",
+      "modified": "2019-03-01",
+      "closed": null,
+      "status": null,
+      "owner": "finance"
+    },
+    {
+      "id": "R-0002",
+      "path": "finance/2021/invoice-0412.pdf",
+      "category": "invoice",
+      "created": "2021-11-20",
+      "modified": "2021-11-20",
+      "closed": null,
+      "status": null,
+      "owner": "finance"
+    },
+    {
+      "id": "R-0003",
+      "path": "finance/2020/receipt-0099.pdf",
+      "category": "receipt",
+      "created": "2020-12-04T10:15:00+02:00",
+      "modified": null,
+      "closed": null,
+      "status": null,
+      "owner": "finance"
+    },
+    {
+      "id": "R-0004",
+      "path": "hr/applications/applicant-17.pdf",
+      "category": "application",
+      "created": "2024-08-01",
+      "modified": "2025-09-30",
+      "closed": null,
+      "status": null,
+      "owner": "hr"
+    },
+    {
+      "id": "R-0005",
+      "path": "hr/applications/applicant-23.pdf",
+      "category": "application",
+      "created": "2025-02-10",
+      "modified": "2025-12-10",
+      "closed": null,
+      "status": null,
+      "owner": "hr"
+    },
+    {
+      "id": "R-0006",
+      "path": "hr/applications/applicant-31.pdf",
+      "category": "application",
+      "created": "2025-03-15",
+      "modified": null,
+      "closed": null,
+      "status": null,
+      "owner": "hr"
+    },
+    {
+      "id": "R-0007",
+      "path": "finance/2018/invoice-0007.pdf",
+      "category": "invoice",
+      "created": "2018-05-02",
+      "modified": "2018-05-02",
+      "closed": null,
+      "status": null,
+      "owner": "finance"
+    },
+    {
+      "id": "R-0008",
+      "path": "logs/web/2026/08/access.log",
+      "category": "log",
+      "created": "2026-08-01",
+      "modified": "2026-08-31",
+      "closed": null,
+      "status": null,
+      "owner": "ops"
+    },
+    {
+      "id": "R-0009",
+      "path": "logs/web/2026/11/access.log",
+      "category": "log",
+      "created": "2026-11-01",
+      "modified": "2026-11-30",
+      "closed": null,
+      "status": null,
+      "owner": "ops"
+    },
+    {
+      "id": "R-0010",
+      "path": "projects/harbour-bridge/contract.pdf",
+      "category": "contract",
+      "created": "2019-06-01",
+      "modified": "2020-01-15",
+      "closed": "2021-02-28",
+      "status": "closed",
+      "owner": "legal"
+    },
+    {
+      "id": "R-0011",
+      "path": "projects/old-depot/drawings.dwg",
+      "category": "drawing",
+      "created": "2017-01-10",
+      "modified": "2019-11-01",
+      "closed": "2020-06-30",
+      "status": "closed",
+      "owner": "engineering"
+    },
+    {
+      "id": "R-0012",
+      "path": "projects/new-depot/plan.pdf",
+      "category": "plan",
+      "created": "2025-05-01",
+      "modified": "2026-10-01",
+      "closed": null,
+      "status": "open",
+      "owner": "engineering"
+    },
+    {
+      "id": "R-0013",
+      "path": "finance/2020/invoice-0555.pdf",
+      "category": "invoice",
+      "created": "15.6.2020",
+      "modified": null,
+      "closed": null,
+      "status": null,
+      "owner": "finance"
+    },
+    {
+      "id": "R-0014",
+      "path": "logs/finance/2026/export.log",
+      "category": "invoice",
+      "created": "2019-01-01",
+      "modified": "2026-11-20",
+      "closed": null,
+      "status": null,
+      "owner": "ops"
+    },
+    {
+      "id": "R-0015",
+      "path": "marketing/brochure-2023.pdf",
+      "category": "brochure",
+      "created": "2023-04-01",
+      "modified": "2023-04-01",
+      "closed": null,
+      "status": null,
+      "owner": "marketing"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Verification only. This workflow never publishes anything.
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Go ${{ matrix.go }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        go: ["1.26.x", "1.27.x"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+      - if: runner.os == 'Linux'
+        name: Check formatting
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - run: go vet ./...
+      - run: go test ./...
+      - if: runner.os == 'Linux' && matrix.go == '1.27.x'
+        run: go test -race ./...
+      - name: Run the examples (exit codes as documented)
+        shell: bash
+        run: |
+          set -u
+          # Build first: "go run" reports every non-zero exit status as 1.
+          bin="$RUNNER_TEMP/retention-auditor$(go env GOEXE)"
+          go build -o "$bin" ./cmd/retention-auditor
+          expect() {
+            local expected="$1"; shift
+            local code=0
+            "$bin" "$@" > /dev/null || code=$?
+            echo "exit $code (expected $expected): $*"
+            test "$code" -eq "$expected"
+          }
+          expect 0 check-policy examples/policy.json
+          expect 1 evaluate --policy examples/policy.json --inventory examples/inventory.csv --as-of 2026-12-04
+          expect 1 evaluate --policy examples/policy.json --inventory examples/inventory.json --as-of 2026-12-04 --format json
+          expect 0 evaluate --policy examples/policy.json --inventory examples/inventory.csv --as-of 2026-12-04 --fail-on never
+          expect 2 evaluate --policy examples/policy.json --inventory examples/inventory.csv
+
+  cross-build:
+    name: Cross-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Build every release target
+        run: |
+          set -eu
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            echo "building $target"
+            CGO_ENABLED=0 GOOS="${target%/*}" GOARCH="${target#*/}" go build -trimpath -o /dev/null ./cmd/retention-auditor
+          done
