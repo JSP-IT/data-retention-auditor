@@ -1,0 +1,355 @@
+{
+  "evaluation": {
+    "asOf": "2026-12-04T00:00:00+02:00",
+    "inventory": {
+      "file": "inventory.csv",
+      "format": "csv",
+      "records": 15
+    },
+    "policy": {
+      "exceptions": 2,
+      "file": "policy.json",
+      "name": "Example Oy synthetic retention policy",
+      "onConflict": "longest",
+      "rules": 4
+    },
+    "redaction": {
+      "ids": "keep",
+      "keyedHash": false,
+      "paths": "keep"
+    },
+    "timeZone": "Europe/Helsinki"
+  },
+  "notice": "This report applies the retention periods written in the supplied policy to the supplied inventory. It does not determine legal retention requirements and does not establish compliance with the GDPR or any other regulation. No data was accessed, changed, moved or deleted: only the inventory and policy files were read.",
+  "records": [
+    {
+      "id": "R-0007",
+      "path": "finance/2018/invoice-0007.pdf",
+      "category": "invoice",
+      "status": "overdue",
+      "reason": "the P6Y retention period of rule accounting-records ended on 2024-05-02",
+      "reasonCode": null,
+      "rule": "accounting-records",
+      "matchedRules": [
+        "accounting-records"
+      ],
+      "basis": {
+        "field": "created",
+        "value": "2018-05-02T00:00:00+03:00"
+      },
+      "retainUntil": "2024-05-02T00:00:00+03:00",
+      "daysOverdue": 946,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": [
+        "exception audit-2025 ended before the evaluation time"
+      ]
+    },
+    {
+      "id": "R-0001",
+      "path": "finance/2019/invoice-0001.pdf",
+      "category": "invoice",
+      "status": "overdue",
+      "reason": "the P6Y retention period of rule accounting-records ended on 2025-03-01",
+      "reasonCode": null,
+      "rule": "accounting-records",
+      "matchedRules": [
+        "accounting-records"
+      ],
+      "basis": {
+        "field": "created",
+        "value": "2019-03-01T00:00:00+02:00"
+      },
+      "retainUntil": "2025-03-01T00:00:00+02:00",
+      "daysOverdue": 643,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0004",
+      "path": "hr/applications/applicant-17.pdf",
+      "category": "application",
+      "status": "overdue",
+      "reason": "the P1Y retention period of rule job-applications ended on 2026-09-30",
+      "reasonCode": null,
+      "rule": "job-applications",
+      "matchedRules": [
+        "job-applications"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": "2025-09-30T00:00:00+03:00"
+      },
+      "retainUntil": "2026-09-30T00:00:00+03:00",
+      "daysOverdue": 65,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0008",
+      "path": "logs/web/2026/08/access.log",
+      "category": "log",
+      "status": "overdue",
+      "reason": "the P90D retention period of rule application-logs ended on 2026-11-29",
+      "reasonCode": null,
+      "rule": "application-logs",
+      "matchedRules": [
+        "application-logs"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": "2026-08-31T00:00:00+03:00"
+      },
+      "retainUntil": "2026-11-29T00:00:00+02:00",
+      "daysOverdue": 5,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0011",
+      "path": "projects/old-depot/drawings.dwg",
+      "category": "drawing",
+      "status": "overdue",
+      "reason": "the P3Y retention period of rule project-archive ended on 2023-06-30",
+      "reasonCode": null,
+      "rule": "project-archive",
+      "matchedRules": [
+        "project-archive"
+      ],
+      "basis": {
+        "field": "closed",
+        "value": "2020-06-30T00:00:00+03:00"
+      },
+      "retainUntil": "2023-06-30T00:00:00+03:00",
+      "daysOverdue": 1253,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0013",
+      "path": "finance/2020/invoice-0555.pdf",
+      "category": "invoice",
+      "status": "unknown",
+      "reason": "the created timestamp needed by rule accounting-records could not be read: unrecognised timestamp format (use YYYY-MM-DD or RFC 3339)",
+      "reasonCode": "invalid-timestamp",
+      "rule": null,
+      "matchedRules": [
+        "accounting-records"
+      ],
+      "basis": {
+        "field": "created",
+        "value": null
+      },
+      "retainUntil": null,
+      "daysOverdue": null,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0006",
+      "path": "hr/applications/applicant-31.pdf",
+      "category": "application",
+      "status": "unknown",
+      "reason": "the modified timestamp needed by rule job-applications is not available",
+      "reasonCode": "missing-timestamp",
+      "rule": null,
+      "matchedRules": [
+        "job-applications"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": null
+      },
+      "retainUntil": null,
+      "daysOverdue": null,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0015",
+      "path": "marketing/brochure-2023.pdf",
+      "category": "brochure",
+      "status": "unknown",
+      "reason": "no rule in the policy matches this record",
+      "reasonCode": "no-matching-rule",
+      "rule": null,
+      "matchedRules": [],
+      "basis": null,
+      "retainUntil": null,
+      "daysOverdue": null,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0012",
+      "path": "projects/new-depot/plan.pdf",
+      "category": "plan",
+      "status": "unknown",
+      "reason": "no rule in the policy matches this record",
+      "reasonCode": "no-matching-rule",
+      "rule": null,
+      "matchedRules": [],
+      "basis": null,
+      "retainUntil": null,
+      "daysOverdue": null,
+      "daysRemaining": null,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0010",
+      "path": "projects/harbour-bridge/contract.pdf",
+      "category": "contract",
+      "status": "exempt",
+      "reason": "exception legal-hold-2026-01: Synthetic legal hold for the example dispute",
+      "reasonCode": null,
+      "rule": "project-archive",
+      "matchedRules": [
+        "project-archive"
+      ],
+      "basis": {
+        "field": "closed",
+        "value": "2021-02-28T00:00:00+02:00"
+      },
+      "retainUntil": "2024-02-28T00:00:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": null,
+      "exception": {
+        "id": "legal-hold-2026-01",
+        "reason": "Synthetic legal hold for the example dispute"
+      },
+      "notes": []
+    },
+    {
+      "id": "R-0003",
+      "path": "finance/2020/receipt-0099.pdf",
+      "category": "receipt",
+      "status": "compliant",
+      "reason": "retained by rule accounting-records until 2026-12-04",
+      "reasonCode": null,
+      "rule": "accounting-records",
+      "matchedRules": [
+        "accounting-records"
+      ],
+      "basis": {
+        "field": "created",
+        "value": "2020-12-04T10:15:00+02:00"
+      },
+      "retainUntil": "2026-12-04T10:15:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": 0,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0002",
+      "path": "finance/2021/invoice-0412.pdf",
+      "category": "invoice",
+      "status": "compliant",
+      "reason": "retained by rule accounting-records until 2027-11-20",
+      "reasonCode": null,
+      "rule": "accounting-records",
+      "matchedRules": [
+        "accounting-records"
+      ],
+      "basis": {
+        "field": "created",
+        "value": "2021-11-20T00:00:00+02:00"
+      },
+      "retainUntil": "2027-11-20T00:00:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": 351,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0005",
+      "path": "hr/applications/applicant-23.pdf",
+      "category": "application",
+      "status": "compliant",
+      "reason": "retained by rule job-applications until 2026-12-10",
+      "reasonCode": null,
+      "rule": "job-applications",
+      "matchedRules": [
+        "job-applications"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": "2025-12-10T00:00:00+02:00"
+      },
+      "retainUntil": "2026-12-10T00:00:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": 6,
+      "exception": null,
+      "notes": []
+    },
+    {
+      "id": "R-0014",
+      "path": "logs/finance/2026/export.log",
+      "category": "invoice",
+      "status": "compliant",
+      "reason": "retained by rule application-logs until 2027-02-18",
+      "reasonCode": null,
+      "rule": "application-logs",
+      "matchedRules": [
+        "accounting-records",
+        "application-logs"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": "2026-11-20T00:00:00+02:00"
+      },
+      "retainUntil": "2027-02-18T00:00:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": 76,
+      "exception": null,
+      "notes": [
+        "rules accounting-records, application-logs match; application-logs applies (onConflict: longest)"
+      ]
+    },
+    {
+      "id": "R-0009",
+      "path": "logs/web/2026/11/access.log",
+      "category": "log",
+      "status": "compliant",
+      "reason": "retained by rule application-logs until 2027-02-28",
+      "reasonCode": null,
+      "rule": "application-logs",
+      "matchedRules": [
+        "application-logs"
+      ],
+      "basis": {
+        "field": "modified",
+        "value": "2026-11-30T00:00:00+02:00"
+      },
+      "retainUntil": "2027-02-28T00:00:00+02:00",
+      "daysOverdue": null,
+      "daysRemaining": 86,
+      "exception": null,
+      "notes": []
+    }
+  ],
+  "reportVersion": "1.0",
+  "summary": {
+    "compliant": 5,
+    "exempt": 1,
+    "overdue": 5,
+    "unknown": 4,
+    "unknownReasons": {
+      "invalid-timestamp": 1,
+      "missing-timestamp": 1,
+      "no-matching-rule": 2
+    }
+  },
+  "tool": {
+    "name": "data-retention-auditor",
+    "version": "0.1.0"
+  }
+}

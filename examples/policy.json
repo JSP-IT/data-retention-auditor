@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Example Oy synthetic retention policy",
+  "timeZone": "Europe/Helsinki",
+  "onConflict": "longest",
+  "rules": [
+    {
+      "id": "accounting-records",
+      "description": "Illustrative period chosen for the example, not legal advice.",
+      "match": { "categories": ["invoice", "receipt"] },
+      "retain": "P6Y",
+      "from": "created"
+    },
+    {
+      "id": "job-applications",
+      "description": "Illustrative period chosen for the example, not legal advice.",
+      "match": { "categories": ["application"] },
+      "retain": "P1Y",
+      "from": "modified"
+    },
+    {
+      "id": "application-logs",
+      "match": { "paths": ["logs/**/*.log"] },
+      "retain": "P90D",
+      "from": "modified"
+    },
+    {
+      "id": "project-archive",
+      "match": { "paths": ["projects/**"], "attributes": { "status": "closed" } },
+      "retain": "P3Y",
+      "from": "closed"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "legal-hold-2026-01",
+      "reason": "Synthetic legal hold for the example dispute",
+      "match": { "paths": ["projects/harbour-bridge/**"] },
+      "until": "2027-06-30"
+    },
+    {
+      "id": "audit-2025",
+      "reason": "Synthetic audit request, already closed",
+      "match": { "ids": ["R-0007"] },
+      "until": "2025-12-31"
+    }
+  ],
+  "redaction": { "paths": "keep", "ids": "keep" }
+}

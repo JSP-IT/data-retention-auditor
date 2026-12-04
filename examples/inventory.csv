@@ -1,0 +1,16 @@
+id,path,category,created,modified,closed,status,owner
+R-0001,finance/2019/invoice-0001.pdf,invoice,2019-03-01,2019-03-01,,,finance
+R-0002,finance/2021/invoice-0412.pdf,invoice,2021-11-20,2021-11-20,,,finance
+R-0003,finance/2020/receipt-0099.pdf,receipt,2020-12-04T10:15:00+02:00,,,,finance
+R-0004,hr/applications/applicant-17.pdf,application,2024-08-01,2025-09-30,,,hr
+R-0005,hr/applications/applicant-23.pdf,application,2025-02-10,2025-12-10,,,hr
+R-0006,hr/applications/applicant-31.pdf,application,2025-03-15,,,,hr
+R-0007,finance/2018/invoice-0007.pdf,invoice,2018-05-02,2018-05-02,,,finance
+R-0008,logs/web/2026/08/access.log,log,2026-08-01,2026-08-31,,,ops
+R-0009,logs/web/2026/11/access.log,log,2026-11-01,2026-11-30,,,ops
+R-0010,projects/harbour-bridge/contract.pdf,contract,2019-06-01,2020-01-15,2021-02-28,closed,legal
+R-0011,projects/old-depot/drawings.dwg,drawing,2017-01-10,2019-11-01,2020-06-30,closed,engineering
+R-0012,projects/new-depot/plan.pdf,plan,2025-05-01,2026-10-01,,open,engineering
+R-0013,finance/2020/invoice-0555.pdf,invoice,15.6.2020,,,,finance
+R-0014,logs/finance/2026/export.log,invoice,2019-01-01,2026-11-20,,,ops
+R-0015,marketing/brochure-2023.pdf,brochure,2023-04-01,2023-04-01,,,marketing
