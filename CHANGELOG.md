@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- CI runs `govulncheck` with the Go release line used for the release binaries and fails on known vulnerabilities.
+
 ## [0.1.0] - 2026-12-04
 
 Initial MVP.
